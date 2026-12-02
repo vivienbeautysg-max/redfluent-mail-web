@@ -59,13 +59,36 @@ abstract class PlatformInfo {
       isWeb && (userAgent.contains('ipad') ||
           (userAgent.contains('android') && !userAgent.contains('mobile')));
 
-  /// Web browser on a desktop (PC/Mac)
-  static bool get isWebDesktop =>
-      isWeb && !isWebMobile && !isWebTablet;
+  /// Web browser on a desktop (PC/Mac): not a touch device.
+  static bool get isWebDesktop => isWeb && !isWebTouchDevice;
 
-  /// Touch devices
+  /// Touch devices: a phone or tablet user agent, or (rf21) a browser whose
+  /// primary input is a finger. iPadOS Safari and iPhone "Request Desktop
+  /// Website" report a Mac, so the user agent alone took them for desktops.
   static bool get isWebTouchDevice =>
-      isWeb && (isWebMobile || isWebTablet);
+      isWeb && (isWebMobile || isWebTablet || _isWebPrimaryInputTouch);
+
+  /// rf21: CSS media features describe the hardware, whatever the user agent
+  /// claims. A touch laptop's primary input is its trackpad: still a desktop.
+  static bool get _isWebPrimaryInputTouch =>
+      isWeb && matchesMedia(primaryInputTouchQuery);
+
+  @visibleForTesting
+  static const String primaryInputTouchQuery =
+      '(hover: none) and (pointer: coarse)';
+
+  /// Whether [query] matches in this browser; false where it cannot be asked
+  /// (outside a browser `window.matchMedia` throws UnimplementedError).
+  @visibleForTesting
+  static bool Function(String query) matchesMedia = _browserMatchesMedia;
+
+  static bool _browserMatchesMedia(String query) {
+    try {
+      return universal_html.window.matchMedia(query).matches;
+    } catch (_) {
+      return false;
+    }
+  }
 
   /// Phone, tablet, or a web browser running on one.
   static bool get isTouchPlatform => isWebTouchDevice || isMobile;

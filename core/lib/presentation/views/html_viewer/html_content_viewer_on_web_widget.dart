@@ -710,10 +710,10 @@ class _HtmlContentViewerOnWebState extends State<HtmlContentViewerOnWeb>
   void dispose() {
     _htmlData = null;
     _onMessageSubscription.cancel();
-    if (PlatformInfo.isWebDesktop) {
-      _tooltipOverlay?.hide();
-      _tooltipOverlay = null;
-    }
+    // rf21: whether this is a desktop can change while the app runs (a trackpad
+    // attached to an iPad), so hide whatever tooltip initState created.
+    _tooltipOverlay?.hide();
+    _tooltipOverlay = null;
     super.dispose();
   }
 

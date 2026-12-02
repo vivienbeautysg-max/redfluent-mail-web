@@ -31,8 +31,9 @@ showing the photos that mail apps send in the message body without a Content-ID,
 listing under the attachments an inline image that it draws, (rf16, rf17) the
 folders shown in the usual order (Inbox first, own folders by name) or in the order each user chooses, (rf18)
 an "AI access" link to the page where users make keys for their own AI tools, opened
-already signed in (rf19), and (rf20) a swipe over the message body scrolling it on
-every device; see
+already signed in (rf19), (rf20) a swipe over the message body scrolling it on
+every device, and (rf21) iPads and phones asking for the desktop site getting the
+touch controls; see
 README.md, section "Changes from upstream".
 
 All copyright notices of the upstream work are preserved. This program is distributed
