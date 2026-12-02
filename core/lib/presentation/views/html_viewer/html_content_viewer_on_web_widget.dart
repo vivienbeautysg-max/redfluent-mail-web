@@ -101,6 +101,28 @@ class HtmlContentViewerOnWeb extends StatefulWidget {
   @visibleForTesting
   static bool isInlineImageSource(String source) => _inlineImageSource.hasMatch(source);
 
+  /// rf20: the body document hands both finger swipes and wheel / trackpad turns to the page around it, whatever
+  /// device the browser reports. iPadOS Safari and "Request Desktop Website" on iPhone report a Mac, so choosing
+  /// ONE listener from the user agent left swipes over the body dead there. A finger fires no wheel events and a
+  /// wheel no touch events, so no step is handed over twice.
+  @visibleForTesting
+  static String scrollForwardingScripts(String viewId) => [
+        HtmlInteraction.scriptsTouchEventListener(
+          viewId: viewId,
+          onScrollChangedEvent: _HtmlContentViewerOnWebState.onScrollChangedEvent,
+          onScrollEndEvent: _HtmlContentViewerOnWebState.onScrollEndEvent,
+        ),
+        HtmlInteraction.scriptsWheelEventListener(
+          viewId: viewId,
+          onScrollChangedEvent: _HtmlContentViewerOnWebState.onScrollChangedEvent,
+        ),
+      ].join();
+
+  /// rf20: a scroll step from a finger (tagged by the touch script) glides, as upstream did on touch devices; one
+  /// from a wheel or trackpad jumps, as upstream did on desktops. Decided per step, not from the user agent.
+  @visibleForTesting
+  static bool isTouchScrollMessage(dynamic data) => data is Map && data['source'] == 'touch';
+
   /// Returns true when [scrollHeightWithBuffer] should become the new iframe
   /// height. Returns false when it already equals [currentActualHeight]
   /// (prevents the infinite loop caused by emails that set
@@ -229,7 +251,7 @@ class _HtmlContentViewerOnWebState extends State<HtmlContentViewerOnWeb>
       final deltaY = data['deltaY'] ?? 0.0;
       final target = controller.offset + deltaY;
 
-      if (PlatformInfo.isWebTouchDevice) {
+      if (HtmlContentViewerOnWeb.isTouchScrollMessage(data)) {
         final newOffset = target.clamp(
           controller.position.minScrollExtent,
           controller.position.maxScrollExtent,
@@ -575,16 +597,7 @@ class _HtmlContentViewerOnWebState extends State<HtmlContentViewerOnWeb>
       HtmlInteraction.scriptsSwapInlineImages(_createdViewId),
       if (widget.enableQuoteToggle) HtmlUtils.quoteToggleScript,
       if (widget.scrollController != null)
-        PlatformInfo.isWebTouchDevice
-            ? HtmlInteraction.scriptsTouchEventListener(
-                viewId: _createdViewId,
-                onScrollChangedEvent: onScrollChangedEvent,
-                onScrollEndEvent: onScrollEndEvent,
-              )
-            : HtmlInteraction.scriptsWheelEventListener(
-                viewId: _createdViewId,
-                onScrollChangedEvent: onScrollChangedEvent,
-              ),
+        HtmlContentViewerOnWeb.scrollForwardingScripts(_createdViewId),
       if (widget.onIFrameKeyboardShortcutAction != null)
         HtmlInteraction.scriptHandleIframeKeyboardListener(_createdViewId),
       if (widget.useLinkTooltipOverlay)

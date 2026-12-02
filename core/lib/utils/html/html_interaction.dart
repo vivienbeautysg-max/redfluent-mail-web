@@ -417,6 +417,7 @@ class HtmlInteraction {
           view: "$viewId",
           type: "toDart: $onScrollChangedEvent",
           deltaY: dy,
+          source: "touch",
         }), '*');
       }
     
