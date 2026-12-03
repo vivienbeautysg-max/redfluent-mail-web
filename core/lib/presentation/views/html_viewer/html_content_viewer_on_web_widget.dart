@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import 'package:core/presentation/constants/constants_ui.dart';
 import 'package:core/presentation/extensions/color_extension.dart';
 import 'package:core/presentation/views/html_viewer/html_iframe_widget.dart';
+import 'package:core/presentation/views/html_viewer/iframe_touch_scroller.dart';
 import 'package:core/presentation/views/shortcut/key_shortcut.dart';
 import 'package:core/presentation/views/tooltip/iframe_tooltip_overlay.dart';
 import 'package:core/utils/app_logger.dart';
@@ -13,6 +14,7 @@ import 'package:core/utils/html/html_template.dart';
 import 'package:core/utils/html/html_utils.dart';
 import 'package:core/utils/platform_info.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
 import 'package:universal_html/html.dart' as html;
 
 typedef OnClickHyperLinkAction = Function(Uri?);
@@ -105,23 +107,22 @@ class HtmlContentViewerOnWeb extends StatefulWidget {
   /// device the browser reports. iPadOS Safari and "Request Desktop Website" on iPhone report a Mac, so choosing
   /// ONE listener from the user agent left swipes over the body dead there. A finger fires no wheel events and a
   /// wheel no touch events, so no step is handed over twice.
+  /// rf22: a finger is reported as itself (start, moves, lift) and dragged by [IframeTouchScroller]; a wheel is
+  /// still reported as steps, which jump.
   @visibleForTesting
   static String scrollForwardingScripts(String viewId) => [
         HtmlInteraction.scriptsTouchEventListener(
           viewId: viewId,
-          onScrollChangedEvent: _HtmlContentViewerOnWebState.onScrollChangedEvent,
-          onScrollEndEvent: _HtmlContentViewerOnWebState.onScrollEndEvent,
+          onTouchStartEvent: IframeTouchScroller.startEvent,
+          onTouchMoveEvent: IframeTouchScroller.moveEvent,
+          onTouchEndEvent: IframeTouchScroller.endEvent,
+          onTouchCancelEvent: IframeTouchScroller.cancelEvent,
         ),
         HtmlInteraction.scriptsWheelEventListener(
           viewId: viewId,
           onScrollChangedEvent: _HtmlContentViewerOnWebState.onScrollChangedEvent,
         ),
       ].join();
-
-  /// rf20: a scroll step from a finger (tagged by the touch script) glides, as upstream did on touch devices; one
-  /// from a wheel or trackpad jumps, as upstream did on desktops. Decided per step, not from the user agent.
-  @visibleForTesting
-  static bool isTouchScrollMessage(dynamic data) => data is Map && data['source'] == 'touch';
 
   /// Returns true when [scrollHeightWithBuffer] should become the new iframe
   /// height. Returns false when it already equals [currentActualHeight]
@@ -162,9 +163,12 @@ class _HtmlContentViewerOnWebState extends State<HtmlContentViewerOnWeb>
   static const String iframeOnLoadMessage = 'iframeHasBeenLoaded';
   static const String onClickHyperLinkName = 'onClickHyperLink';
   static const String onScrollChangedEvent = 'onScrollChanged';
-  static const String onScrollEndEvent = 'onScrollEnd';
+  static const PointerDownEvent _touchPointer = PointerDownEvent(kind: PointerDeviceKind.touch);
 
   IframeTooltipOverlay? _tooltipOverlay;
+  late final IframeTouchScroller _touchScroller = IframeTouchScroller(
+    velocityTrackerBuilder: () => ScrollConfiguration.of(context).velocityTrackerBuilder(context)(_touchPointer),
+  );
 
   @override
   void initState() {
@@ -189,11 +193,11 @@ class _HtmlContentViewerOnWebState extends State<HtmlContentViewerOnWeb>
       if (viewId != _createdViewId) return;
 
       final type = data['type'];
-      if (_isScrollingIsAvailable && _isScrollChangedEventTriggered(type)) {
-        _handleIframeOnScrollChangedListener(data, widget.scrollController!);
+      // rf22: a finger on the body (start, moves, lift; where it is in the page and when) drags the view
+      if (_touchScroller.handleMessage(mounted ? widget.scrollController : null, type, data)) {
         return;
-      } else if (_isScrollingIsAvailable && _isScrollEndEventTriggered(type)) {
-        _handleIframeOnScrollEndListener(data, widget.scrollController!);
+      } else if (_isScrollingIsAvailable && _isScrollChangedEventTriggered(type)) {
+        _handleIframeOnScrollChangedListener(data, widget.scrollController!);
         return;
       } else if (_isIframeKeyboardEventTriggered(type)) {
         _handleOnIFrameKeyboardEvent(data);
@@ -239,10 +243,6 @@ class _HtmlContentViewerOnWebState extends State<HtmlContentViewerOnWeb>
     return type?.contains('toDart: $onScrollChangedEvent') == true;
   }
 
-  bool _isScrollEndEventTriggered(String? type) {
-    return type?.contains('toDart: $onScrollEndEvent') == true;
-  }
-
   void _handleIframeOnScrollChangedListener(
     dynamic data,
     ScrollController controller,
@@ -251,50 +251,16 @@ class _HtmlContentViewerOnWebState extends State<HtmlContentViewerOnWeb>
       final deltaY = data['deltaY'] ?? 0.0;
       final target = controller.offset + deltaY;
 
-      if (HtmlContentViewerOnWeb.isTouchScrollMessage(data)) {
-        final newOffset = target.clamp(
-          controller.position.minScrollExtent,
-          controller.position.maxScrollExtent,
-        );
-
-        controller.animateTo(
-          newOffset,
-          duration: const Duration(milliseconds: 50),
-          curve: Curves.linear,
-        );
+      if (target < controller.position.minScrollExtent) {
+        controller.jumpTo(controller.position.minScrollExtent);
+      } else if (target > controller.position.maxScrollExtent) {
+        controller.jumpTo(controller.position.maxScrollExtent);
       } else {
-        if (target < controller.position.minScrollExtent) {
-          controller.jumpTo(controller.position.minScrollExtent);
-        } else if (target > controller.position.maxScrollExtent) {
-          controller.jumpTo(controller.position.maxScrollExtent);
-        } else {
-          controller.jumpTo(target);
-        }
+        controller.jumpTo(target);
       }
     } catch (e) {
       logWarning('$runtimeType::_handleIframeOnScrollChangedListener:Exception = $e');
     }
-  }
-
-  void _handleIframeOnScrollEndListener(
-    dynamic data,
-    ScrollController controller,
-  ) {
-    final velocity = data['velocity'] ?? 0.0;
-
-    final distance = velocity * 800;
-    final target = controller.offset + distance;
-
-    final newOffset = target.clamp(
-      controller.position.minScrollExtent,
-      controller.position.maxScrollExtent,
-    );
-
-    controller.animateTo(
-      newOffset,
-      duration: const Duration(milliseconds: 600),
-      curve: Curves.decelerate,
-    );
   }
 
   bool _isHtmlContentHeightEventTriggered(String? type) =>
@@ -714,6 +680,12 @@ class _HtmlContentViewerOnWebState extends State<HtmlContentViewerOnWeb>
     // attached to an iPad), so hide whatever tooltip initState created.
     _tooltipOverlay?.hide();
     _tooltipOverlay = null;
+    // rf22: a finger still down on the body lets go after this frame: a scroll view going away with the body is
+    // detached by then and left alone, one that stays stops being dragged.
+    final touchScroller = _touchScroller;
+    if (touchScroller.isTracking) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => touchScroller.cancel());
+    }
     super.dispose();
   }
 

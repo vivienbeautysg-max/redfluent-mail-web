@@ -383,60 +383,81 @@ class HtmlInteraction {
     </script>
   ''';
 
+  /// rf22: reports the finger itself to the page (where it is in the page and when: start, every move, lift,
+  /// cancel), for the page to drag its scroll view and fling it with its own physics. The body's own
+  /// coordinates are not used: the body moves under the finger while the page scrolls, so they would fold that
+  /// movement back into the finger's. Only the first finger down is followed.
   static String scriptsTouchEventListener({
     required String viewId,
-    required String onScrollChangedEvent,
-    required String onScrollEndEvent,
+    required String onTouchStartEvent,
+    required String onTouchMoveEvent,
+    required String onTouchEndEvent,
+    required String onTouchCancelEvent,
   }) => '''
     <script type="text/javascript">
-      let lastY = 0;
-      let lastTime = 0;
-      let velocity = 0;
-    
-      function onTouchStart(e) { 
-        lastY = e.touches[0].clientY;
-        lastTime = performance.now();
-        velocity = 0;
+      let rfTouchId = null;
+
+      function rfTouchPageY(touch) {
+        try {
+          const frame = window.frameElement;
+          if (frame) {
+            return touch.clientY + frame.getBoundingClientRect().top;
+          }
+        } catch (_) {}
+        return touch.screenY;
       }
-    
-      function onTouchMove(e) { 
-        const now = performance.now();
-        const y = e.touches[0].clientY;
-        const dy = lastY - y;
-        const dt = now - lastTime;
-    
-        if (dt > 0) {
-          velocity = dy / dt; // px per ms
-          velocity = Math.max(Math.min(velocity, 2), -2); // clamp velocity
+
+      function rfFindTouch(list) {
+        for (let i = 0; i < list.length; i++) {
+          if (list[i].identifier === rfTouchId) {
+            return list[i];
+          }
         }
-    
-        lastY = y;
-        lastTime = now;
-    
+        return null;
+      }
+
+      function rfPostTouch(type, e, touch) {
         window.parent.postMessage(JSON.stringify({
           view: "$viewId",
-          type: "toDart: $onScrollChangedEvent",
-          deltaY: dy,
-          source: "touch",
+          type: "toDart: " + type,
+          y: rfTouchPageY(touch),
+          t: e.timeStamp,
         }), '*');
       }
-    
-      function onTouchEnd(e) { 
-        window.parent.postMessage(JSON.stringify({
-          view: "$viewId",
-          type: "toDart: $onScrollEndEvent",
-          velocity: velocity,
-        }), '*');
+
+      function onTouchStart(e) {
+        if (rfTouchId !== null || !e.changedTouches.length) return;
+        const touch = e.changedTouches[0];
+        rfTouchId = touch.identifier;
+        rfPostTouch("$onTouchStartEvent", e, touch);
       }
-    
+
+      function onTouchMove(e) {
+        if (rfTouchId === null) return;
+        const touch = rfFindTouch(e.changedTouches);
+        if (touch) {
+          rfPostTouch("$onTouchMoveEvent", e, touch);
+        }
+      }
+
+      function onTouchEnd(e) {
+        if (rfTouchId === null) return;
+        const touch = rfFindTouch(e.changedTouches);
+        if (!touch) return;
+        rfTouchId = null;
+        rfPostTouch(e.type === 'touchcancel' ? "$onTouchCancelEvent" : "$onTouchEndEvent", e, touch);
+      }
+
       window.addEventListener('touchstart', onTouchStart, { passive: true });
       window.addEventListener('touchmove', onTouchMove, { passive: true });
       window.addEventListener('touchend', onTouchEnd, { passive: true });
-    
+      window.addEventListener('touchcancel', onTouchEnd, { passive: true });
+
       window.addEventListener('pagehide', () => {
         window.removeEventListener('touchstart', onTouchStart);
         window.removeEventListener('touchmove', onTouchMove);
         window.removeEventListener('touchend', onTouchEnd);
+        window.removeEventListener('touchcancel', onTouchEnd);
       });
     </script>
 
