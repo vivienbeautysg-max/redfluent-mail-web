@@ -31,6 +31,10 @@ class AppConfig {
   static const String aiAccessPath = '/account/ai/';
   /// The AI access page where there is no webmail host (mobile apps, VM tests).
   static const String aiAccessFallbackUrl = 'https://mail.redfluent.com/account/ai/';
+  /// Self-service password reset page, served by the gateway on the webmail's own origin (rf23).
+  static const String forgotPasswordPath = '/account/reset/';
+  /// The recovery service, served by the gateway on the webmail's own origin (rf23): /rf-recovery/v1/<name>.
+  static const String recoveryServicePath = '/rf-recovery/v1/';
   static const String saasRegistrationUrl = 'https://sign-up.twake.app';
   static const String saasJmapServerUrl = 'https://jmap.twake.app';
 
@@ -48,6 +52,20 @@ class AppConfig {
   /// The AI access page on the webmail's own origin; [aiAccessFallbackUrl] without an http(s) host.
   static String aiAccessUrl([Uri? base]) =>
       _onWebmailHost(aiAccessPath, aiAccessFallbackUrl, base);
+
+  /// The reset page on the webmail's own origin; null where there is no http(s) host (mobile apps, VM tests).
+  static Uri? forgotPasswordUri([Uri? base]) => _sameOrigin(forgotPasswordPath, base);
+
+  /// One route of the recovery service on the webmail's own origin; null where there is no http(s) host.
+  static Uri? recoveryUri(String name, [Uri? base]) => _sameOrigin('$recoveryServicePath$name', base);
+
+  static Uri? _sameOrigin(String path, Uri? base) {
+    final page = base ?? _currentPage();
+    if (page == null || !(page.isScheme('https') || page.isScheme('http')) || page.host.isEmpty) {
+      return null;
+    }
+    return page.resolve(path);
+  }
 
   static String _onWebmailHost(String path, String fallback, Uri? base) {
     final page = base ?? _currentPage();

@@ -6134,4 +6134,117 @@ class AppLocalizations {
       name: 'aiAccess',
     );
   }
+
+  String get recoveryForgotPassword {
+    return Intl.message(
+      'Forgot password?',
+      name: 'recoveryForgotPassword',
+    );
+  }
+
+  String get recoveryHintMessage {
+    return Intl.message(
+      'Add a recovery email to reset a forgotten password.',
+      name: 'recoveryHintMessage',
+    );
+  }
+
+  String get recoveryHintAdd {
+    return Intl.message(
+      'Add',
+      name: 'recoveryHintAdd',
+    );
+  }
+
+  String get recoveryHintDismiss {
+    return Intl.message(
+      'Dismiss',
+      name: 'recoveryHintDismiss',
+    );
+  }
+
+  String get recoveryEmailHint {
+    return Intl.message(
+      'Recovery email',
+      name: 'recoveryEmailHint',
+    );
+  }
+
+  String get recoverySendCode {
+    return Intl.message(
+      'Send code',
+      name: 'recoverySendCode',
+    );
+  }
+
+  String get recoveryCodeHint {
+    return Intl.message(
+      '6-digit code',
+      name: 'recoveryCodeHint',
+    );
+  }
+
+  String get recoveryVerify {
+    return Intl.message(
+      'Verify',
+      name: 'recoveryVerify',
+    );
+  }
+
+  String recoverySentTo(String email) {
+    return Intl.message(
+      'Sent to $email',
+      name: 'recoverySentTo',
+      args: [email],
+    );
+  }
+
+  String get recoverySaved {
+    return Intl.message(
+      'Recovery email saved',
+      name: 'recoverySaved',
+    );
+  }
+
+  String get recoveryErrorInvalidEmail {
+    return Intl.message(
+      'Enter a valid email',
+      name: 'recoveryErrorInvalidEmail',
+    );
+  }
+
+  String get recoveryErrorSameSystem {
+    return Intl.message(
+      'Use an address outside this mail service',
+      name: 'recoveryErrorSameSystem',
+    );
+  }
+
+  String get recoveryErrorWrongCode {
+    return Intl.message(
+      'Wrong code',
+      name: 'recoveryErrorWrongCode',
+    );
+  }
+
+  String get recoveryErrorCodeExpired {
+    return Intl.message(
+      'Code expired',
+      name: 'recoveryErrorCodeExpired',
+    );
+  }
+
+  String get recoveryErrorTooMany {
+    return Intl.message(
+      'Too many attempts. Try again later.',
+      name: 'recoveryErrorTooMany',
+    );
+  }
+
+  String get recoveryErrorTryLater {
+    return Intl.message(
+      'Try again later.',
+      name: 'recoveryErrorTryLater',
+    );
+  }
 }

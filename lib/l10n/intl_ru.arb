@@ -6147,5 +6147,105 @@
     "type": "text",
     "placeholders_order": [],
     "placeholders": {}
+  },
+  "recoveryForgotPassword": "Забыли пароль?",
+  "@recoveryForgotPassword": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryHintMessage": "Добавьте резервную почту, чтобы сбросить забытый пароль.",
+  "@recoveryHintMessage": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryHintAdd": "Добавить",
+  "@recoveryHintAdd": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryHintDismiss": "Закрыть",
+  "@recoveryHintDismiss": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryEmailHint": "Резервная почта",
+  "@recoveryEmailHint": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoverySendCode": "Отправить код",
+  "@recoverySendCode": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryCodeHint": "6-значный код",
+  "@recoveryCodeHint": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryVerify": "Подтвердить",
+  "@recoveryVerify": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoverySentTo": "Отправлено на {email}",
+  "@recoverySentTo": {
+    "type": "text",
+    "placeholders_order": [
+      "email"
+    ],
+    "placeholders": {
+      "email": {}
+    }
+  },
+  "recoverySaved": "Резервная почта сохранена",
+  "@recoverySaved": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorInvalidEmail": "Введите действительный адрес почты",
+  "@recoveryErrorInvalidEmail": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorSameSystem": "Укажите адрес вне этого почтового сервиса",
+  "@recoveryErrorSameSystem": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorWrongCode": "Неверный код",
+  "@recoveryErrorWrongCode": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorCodeExpired": "Срок действия кода истёк",
+  "@recoveryErrorCodeExpired": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorTooMany": "Слишком много попыток. Повторите позже.",
+  "@recoveryErrorTooMany": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorTryLater": "Повторите позже.",
+  "@recoveryErrorTryLater": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
   }
 }

@@ -33,7 +33,8 @@ folders shown in the usual order (Inbox first, own folders by name) or in the or
 an "AI access" link to the page where users make keys for their own AI tools, opened
 already signed in (rf19), (rf20) a swipe over the message body scrolling it on
 every device, (rf21) iPads and phones asking for the desktop site getting the
-touch controls, and (rf22) a swipe over the message body following the finger; see
+touch controls, (rf22) a swipe over the message body following the finger, and (rf23) a "Forgot password?" link and a
+recovery-email hint bar for the self-service password reset; see
 README.md, section "Changes from upstream".
 
 All copyright notices of the upstream work are preserved. This program is distributed

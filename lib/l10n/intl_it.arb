@@ -2802,5 +2802,105 @@
     "type": "text",
     "placeholders_order": [],
     "placeholders": {}
+  },
+  "recoveryForgotPassword": "Password dimenticata?",
+  "@recoveryForgotPassword": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryHintMessage": "Aggiungi un'e-mail di recupero per reimpostare una password dimenticata.",
+  "@recoveryHintMessage": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryHintAdd": "Aggiungi",
+  "@recoveryHintAdd": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryHintDismiss": "Chiudi",
+  "@recoveryHintDismiss": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryEmailHint": "E-mail di recupero",
+  "@recoveryEmailHint": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoverySendCode": "Invia codice",
+  "@recoverySendCode": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryCodeHint": "Codice a 6 cifre",
+  "@recoveryCodeHint": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryVerify": "Verifica",
+  "@recoveryVerify": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoverySentTo": "Inviato a {email}",
+  "@recoverySentTo": {
+    "type": "text",
+    "placeholders_order": [
+      "email"
+    ],
+    "placeholders": {
+      "email": {}
+    }
+  },
+  "recoverySaved": "E-mail di recupero salvata",
+  "@recoverySaved": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorInvalidEmail": "Inserisci un'e-mail valida",
+  "@recoveryErrorInvalidEmail": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorSameSystem": "Usa un indirizzo esterno a questo servizio di posta",
+  "@recoveryErrorSameSystem": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorWrongCode": "Codice errato",
+  "@recoveryErrorWrongCode": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorCodeExpired": "Codice scaduto",
+  "@recoveryErrorCodeExpired": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorTooMany": "Troppi tentativi. Riprova più tardi.",
+  "@recoveryErrorTooMany": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorTryLater": "Riprova più tardi.",
+  "@recoveryErrorTryLater": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
   }
 }

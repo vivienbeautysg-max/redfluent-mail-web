@@ -4974,5 +4974,105 @@
     "type": "text",
     "placeholders_order": [],
     "placeholders": {}
+  },
+  "recoveryForgotPassword": "Passwort vergessen?",
+  "@recoveryForgotPassword": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryHintMessage": "Fügen Sie eine Wiederherstellungs-E-Mail hinzu, um ein vergessenes Passwort zurückzusetzen.",
+  "@recoveryHintMessage": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryHintAdd": "Hinzufügen",
+  "@recoveryHintAdd": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryHintDismiss": "Schließen",
+  "@recoveryHintDismiss": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryEmailHint": "Wiederherstellungs-E-Mail",
+  "@recoveryEmailHint": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoverySendCode": "Code senden",
+  "@recoverySendCode": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryCodeHint": "6-stelliger Code",
+  "@recoveryCodeHint": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryVerify": "Bestätigen",
+  "@recoveryVerify": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoverySentTo": "Gesendet an {email}",
+  "@recoverySentTo": {
+    "type": "text",
+    "placeholders_order": [
+      "email"
+    ],
+    "placeholders": {
+      "email": {}
+    }
+  },
+  "recoverySaved": "Wiederherstellungs-E-Mail gespeichert",
+  "@recoverySaved": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorInvalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein",
+  "@recoveryErrorInvalidEmail": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorSameSystem": "Verwenden Sie eine Adresse außerhalb dieses Mail-Dienstes",
+  "@recoveryErrorSameSystem": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorWrongCode": "Falscher Code",
+  "@recoveryErrorWrongCode": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorCodeExpired": "Code abgelaufen",
+  "@recoveryErrorCodeExpired": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorTooMany": "Zu viele Versuche. Versuchen Sie es später erneut.",
+  "@recoveryErrorTooMany": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorTryLater": "Versuchen Sie es später erneut.",
+  "@recoveryErrorTryLater": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
   }
 }

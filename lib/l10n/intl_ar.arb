@@ -3148,5 +3148,105 @@
     "type": "text",
     "placeholders_order": [],
     "placeholders": {}
+  },
+  "recoveryForgotPassword": "نسيت كلمة المرور؟",
+  "@recoveryForgotPassword": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryHintMessage": "أضف بريدًا إلكترونيًا للاسترداد لإعادة تعيين كلمة مرور منسية.",
+  "@recoveryHintMessage": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryHintAdd": "إضافة",
+  "@recoveryHintAdd": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryHintDismiss": "إغلاق",
+  "@recoveryHintDismiss": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryEmailHint": "بريد الاسترداد",
+  "@recoveryEmailHint": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoverySendCode": "إرسال الرمز",
+  "@recoverySendCode": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryCodeHint": "رمز من 6 أرقام",
+  "@recoveryCodeHint": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryVerify": "تحقق",
+  "@recoveryVerify": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoverySentTo": "تم الإرسال إلى {email}",
+  "@recoverySentTo": {
+    "type": "text",
+    "placeholders_order": [
+      "email"
+    ],
+    "placeholders": {
+      "email": {}
+    }
+  },
+  "recoverySaved": "تم حفظ بريد الاسترداد",
+  "@recoverySaved": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorInvalidEmail": "أدخل بريدًا إلكترونيًا صالحًا",
+  "@recoveryErrorInvalidEmail": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorSameSystem": "استخدم عنوانًا من خارج خدمة البريد هذه",
+  "@recoveryErrorSameSystem": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorWrongCode": "رمز غير صحيح",
+  "@recoveryErrorWrongCode": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorCodeExpired": "انتهت صلاحية الرمز",
+  "@recoveryErrorCodeExpired": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorTooMany": "محاولات كثيرة جدًا. حاول مرة أخرى لاحقًا.",
+  "@recoveryErrorTooMany": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorTryLater": "حاول مرة أخرى لاحقًا.",
+  "@recoveryErrorTryLater": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
   }
 }

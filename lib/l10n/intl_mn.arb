@@ -5856,5 +5856,105 @@
     "type": "text",
     "placeholders_order": [],
     "placeholders": {}
+  },
+  "recoveryForgotPassword": "Нууц үгээ мартсан уу?",
+  "@recoveryForgotPassword": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryHintMessage": "Мартсан нууц үгээ сэргээхийн тулд сэргээх имэйл нэмнэ үү.",
+  "@recoveryHintMessage": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryHintAdd": "Нэмэх",
+  "@recoveryHintAdd": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryHintDismiss": "Хаах",
+  "@recoveryHintDismiss": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryEmailHint": "Сэргээх имэйл",
+  "@recoveryEmailHint": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoverySendCode": "Код илгээх",
+  "@recoverySendCode": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryCodeHint": "6 оронтой код",
+  "@recoveryCodeHint": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryVerify": "Баталгаажуулах",
+  "@recoveryVerify": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoverySentTo": "{email} руу илгээсэн",
+  "@recoverySentTo": {
+    "type": "text",
+    "placeholders_order": [
+      "email"
+    ],
+    "placeholders": {
+      "email": {}
+    }
+  },
+  "recoverySaved": "Сэргээх имэйл хадгалагдлаа",
+  "@recoverySaved": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorInvalidEmail": "Зөв имэйл хаяг оруулна уу",
+  "@recoveryErrorInvalidEmail": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorSameSystem": "Энэ шуудангийн үйлчилгээнээс гадуурх хаяг ашиглана уу",
+  "@recoveryErrorSameSystem": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorWrongCode": "Код буруу байна",
+  "@recoveryErrorWrongCode": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorCodeExpired": "Кодын хугацаа дууссан",
+  "@recoveryErrorCodeExpired": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorTooMany": "Хэт олон оролдлого. Дараа дахин оролдоно уу.",
+  "@recoveryErrorTooMany": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
+  },
+  "recoveryErrorTryLater": "Дараа дахин оролдоно уу.",
+  "@recoveryErrorTryLater": {
+    "type": "text",
+    "placeholders_order": [],
+    "placeholders": {}
   }
 }

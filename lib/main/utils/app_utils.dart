@@ -166,6 +166,13 @@ class AppUtils {
     );
   }
 
+  /// Sign-in page, "Forgot password?" (rf23): the self-service reset page of this origin, in the same tab.
+  static Future<bool> openForgotPasswordPage() async {
+    final uri = AppConfig.forgotPasswordUri();
+    if (uri == null) return false;
+    return launchUrl(uri, webOnlyWindowName: '_self');
+  }
+
   static bool isDirectionRTL(BuildContext context) {
     return intl.Bidi.isRtlLanguage(Localizations.localeOf(context).languageCode);
   }

@@ -62,6 +62,7 @@ import 'package:tmail_ui_user/features/thread/presentation/widgets/empty_emails_
 import 'package:tmail_ui_user/features/thread/presentation/widgets/scroll_to_top_button_widget.dart';
 import 'package:tmail_ui_user/features/thread/presentation/widgets/thread_view_loading_bar_widget.dart';
 import 'package:tmail_ui_user/features/mailbox_dashboard/presentation/dialogs/empty_trash_confirmation_dialog.dart';
+import 'package:tmail_ui_user/features/recovery/presentation/recovery_hint_bar.dart';
 import 'package:tmail_ui_user/main/localizations/app_localizations.dart';
 
 class ThreadView extends GetWidget<ThreadController>
@@ -245,6 +246,16 @@ class ThreadView extends GetWidget<ThreadController>
                     }),
                     if (!controller.responsiveUtils.isDesktop(context))
                       _buildMailboxActionProgressBanner(context),
+                    // rf23: slim in-flow bar offering a recovery email (only when the service is on and the
+                    // mailbox has none verified); the account id changes once the session is known.
+                    Obx(() {
+                      final dashboard = controller.mailboxDashBoardController;
+                      dashboard.accountId.value;
+                      return RecoveryHintBar(
+                        address: dashboard.sessionCurrent?.getOwnEmailAddressOrEmpty() ?? '',
+                        authorization: () => dashboard.authorizationInterceptors.basicAuthorizationHeader,
+                      );
+                    }),
                     Obx(() => ThreadViewLoadingBarWidget(viewState: controller.viewState.value)),
                     Expanded(
                       child: Container(

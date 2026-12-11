@@ -8,6 +8,7 @@ import 'package:tmail_ui_user/features/base/widget/application_logo_with_text_wi
 import 'package:tmail_ui_user/features/base/widget/application_version_widget.dart';
 import 'package:tmail_ui_user/features/login/presentation/base_login_view.dart';
 import 'package:tmail_ui_user/features/login/presentation/login_form_type.dart';
+import 'package:tmail_ui_user/features/recovery/presentation/forgot_password_link.dart';
 import 'package:tmail_ui_user/features/login/presentation/privacy_link_widget.dart';
 import 'package:tmail_ui_user/features/login/presentation/setup_guide_link_widget.dart';
 import 'package:tmail_ui_user/features/login/presentation/source_code_link_widget.dart';
@@ -71,6 +72,7 @@ class LoginView extends BaseLoginView {
                 }
               }),
               _buildLoadingProgress(context),
+              const ForgotPasswordLinkWidget(),
               const Padding(
                 padding: EdgeInsets.only(top: 16),
                 child: PrivacyLinkWidget(),
@@ -101,8 +103,10 @@ class LoginView extends BaseLoginView {
         children: [
           Column(
             children: [
-              Container(
-                height: 684,
+              ValueListenableBuilder<bool>(
+                valueListenable: ForgotPasswordStatus.instance,
+                builder: (context, forgotLinkShown, card) => Container(
+                height: 684 + (forgotLinkShown ? ForgotPasswordStatus.extraHeight : 0),
                 width: 458,
                 padding: const EdgeInsets.symmetric(horizontal: 31),
                 clipBehavior: Clip.antiAlias,
@@ -154,6 +158,7 @@ class LoginView extends BaseLoginView {
                       }
                     }),
                     _buildLoadingProgress(context),
+                    const ForgotPasswordLinkWidget(),
                     const Padding(
                       padding: EdgeInsets.only(top: 16),
                       child: PrivacyLinkWidget()
@@ -165,7 +170,7 @@ class LoginView extends BaseLoginView {
                     ),
                   ],
                 )
-              ),
+              )),
               Padding(
                 padding: const EdgeInsets.only(top: 44, bottom: 10),
                 child: const SourceCodeLinkWidget()
